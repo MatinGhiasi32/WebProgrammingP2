@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import User, Ad, Ticket, Comment
+from .models import User, Ad, Ticket, Comment, AdApplication
 from .forms import CustomUserCreationForm, CustomUserChangeForm
 
 # 1. Custom User Admin
@@ -46,3 +46,9 @@ class TicketAdmin(admin.ModelAdmin):
 class CommentAdmin(admin.ModelAdmin):
     list_display = ('author', 'contractor', 'score', 'ad')
     list_filter = ('score',)
+
+
+@admin.register(AdApplication)
+class AdApplicationAdmin(admin.ModelAdmin):
+    list_display = ('ad', 'contractor', 'created_at')
+    list_filter = ('created_at',)
